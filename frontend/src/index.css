@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-900 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'tnum';
+  }
+
+  /* Tabular figures everywhere numbers are compared down a column. */
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A visible focus ring is the difference between usable and unusable for
+     anyone navigating by keyboard. Never remove it, only restyle it. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ink-600 ring-offset-2 ring-offset-white;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-ink-200 bg-white shadow-card;
+  }
+
+  .card-heading {
+    @apply text-sm font-semibold uppercase tracking-wide text-ink-500;
+  }
+
+  .link {
+    @apply text-ink-700 underline decoration-ink-300 underline-offset-2 hover:decoration-ink-600;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm text-ink-900
+           shadow-sm transition-colors hover:border-ink-400
+           focus:border-ink-600 focus:outline-none focus:ring-1 focus:ring-ink-600;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-ink-300 bg-white px-3 py-2
+           text-sm font-medium text-ink-700 shadow-sm transition-colors
+           hover:bg-ink-50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .th {
+    @apply whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase
+           tracking-wide text-ink-500;
+  }
+
+  .td {
+    @apply whitespace-nowrap px-4 py-3 text-sm text-ink-800;
+  }
+
+  /* Skip link: off-screen until focused. */
+  .skip-link {
+    @apply absolute left-4 top-4 z-50 -translate-y-24 rounded-lg bg-ink-900 px-4 py-2
+           text-sm font-medium text-white transition-transform focus:translate-y-0;
+  }
+}

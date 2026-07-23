@@ -1,0 +1,21 @@
+line-length = 100
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "RET", "ARG", "PTH", "RUF"]
+ignore = [
+  # Line length is a formatting concern; docstring prose runs long by design.
+  "E501",
+  # `Depends(...)` and `Query(...)` in argument defaults is the FastAPI
+  # dependency-injection idiom, not the mutable-default bug B008 targets.
+  "B008",
+  # Pydantic declares defaults through Field, which is safe.
+  "RUF012",
+]
+
+[lint.per-file-ignores]
+# Handler signatures are fixed by FastAPI and Starlette; a parameter the body
+# does not use is part of the contract, not dead code.
+"backend/app/main.py" = ["ARG001"]
+# Fixtures are injected by name, so pytest passes arguments a test may not read.
+"backend/tests/*" = ["ARG001", "ARG002"]

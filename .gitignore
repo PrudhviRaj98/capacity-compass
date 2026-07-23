@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Build output of the ETL. Rebuild with `python -m etl.build_db`.
+backend/capacity.db
+*.db-journal
+# Scratch databases from local experimentation.
+backend/*.db
+
+# Node
+node_modules/
+frontend/dist/
+*.local
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Environment
+.env
+.env.*
+!.env.example

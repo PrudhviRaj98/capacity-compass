@@ -1,0 +1,16 @@
+# Render blueprint. Deploys the single-service image: API plus frontend,
+# one URL. The read model is built during the image build, so there is no
+# database to provision and no migration to run.
+
+services:
+  - type: web
+    name: capacity-compass
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    # Freeze the reviewed submission. Later commits require an explicit deploy.
+    autoDeploy: false
+    envVars:
+      - key: COMPASS_MAX_PAGE_SIZE
+        value: "200"
