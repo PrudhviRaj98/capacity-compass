@@ -36,7 +36,10 @@ RUN python -m pip install --no-cache-dir --upgrade "pip==26.1.2" \
 
 COPY backend/app/ ./backend/app/
 COPY --from=frontend /build/dist/ ./frontend/dist/
-COPY --from=readmodel /build/capacity.db ./backend/capacity.db
+# The ETL publishes its database with owner-only permissions. The runtime
+# deliberately drops root, so make the immutable read model readable by the
+# service user while keeping it non-writable for every user.
+COPY --from=readmodel --chown=compass:compass --chmod=0444 /build/capacity.db ./backend/capacity.db
 
 USER compass
 WORKDIR /app/backend
